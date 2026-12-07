@@ -1,0 +1,432 @@
+<!DOCTYPE html><html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaTHos Virtual Platform Documentation</title>
+    <!-- Tailwind CSS with production optimization -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2316a34a'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head><body class="bg-gray-50">
+<main class="max-w-4xl mx-auto p-6">
+<div class="flex justify-between items-center border-b border-white/15 pb-4 mb-6">
+<h1 class="text-2xl font-bold">build-agentic-software-w-coral-os-agents</h1>
+<button onclick="m.style.display='flex';q.focus()" class="px-3 py-1.5 rounded bg-white/10 border border-white/20 text-xs">AI Prompt</button>
+</div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">adding-custom-agents.md</div><pre class="text-xs whitespace-pre-wrap opacity-80">
+# Adding and using Custom Agents to your Multi-agent application
+
+## Adding your own agent is very simple
+Since in the main tutorial we&#x27;re running the agents from source code anyway, you could simply go and edit one of them.
+
+For clarity though here are all of the steps that are needed for adding a custom agent.
+
+### Summary
+1. Create your agent code, putting it in a file with a known location relative to the Coral server&#x27;s working directory.
+
+
+## Adding an agent that runs from source in your application.yml agent registry
+To add your own agent, edit the application.yml file in src/main/resources and add your agent to the agents section. For example, if you have an agent called &quot;my-custom-agent&quot;, you would add it like this:
+
+```yaml
+  coral-research:
+    options:
+      - name: &quot;OPENAI_API_KEY&quot;
+        type: &quot;string&quot;
+        description: &quot;OpenAI API Key for OpenDeepResearch agent&quot;
+      - name: &quot;LINKUP_API_KEY&quot;
+        type: &quot;string&quot;
+        description: &quot;LinkUp API Key for OpenDeepResearch agent&quot;
+    runtime:
+      type: &quot;executable&quot;
+      command:
+              [
+                &quot;bash&quot;,
+                &quot;-c&quot;,
+                &quot;python ../custom-agent.py&quot;,
+              ]
+      environment:
+        - name: &quot;OPENAI_API_KEY&quot;
+          from: &quot;OPENAI_API_KEY&quot;
+        - name: &quot;LINKUP_API_KEY&quot;
+          from: &quot;LINKUP_API_KEY&quot;
+```</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">connecting-with-coral-studio.md</div><pre class="text-xs whitespace-pre-wrap opacity-80"># Coral Studio
+Coral Studio is a web-based tool for interacting with the Coral server, and observing the connected agents and their interactions.
+
+It also allows you to create a session with agents through the interface, which constructs a POST to the sessions api, which you can copy from your network tab in your browser&#x27;s developer tools to use in your own application.
+
+
+## Running Coral Studio
+
+Run the following command to start Coral Studio:
+```
+npx @coral-protocol/coral-studio
+```
+
+This will start a local server that serves the Coral Studio interface.
+
+## Connecting to the Coral Server
+When you open Coral Studio in your browser, it will prompt you to enter the URL of the Coral server you want to connect to. Enter the URL of your Coral server (e.g., `http://0.0.0.0:5555` if you&#x27;re running it locally).
+
+[Note!] Some ad-blockers require that you connect to the server via a host address matching the URL in the address bar, so if you run the Coral server on 0.0.0.0, you need to connect to it via `0.0.0.0:5555`, not `localhost:5555`, unless you&#x27;re connected to coral studio via `localhost:5555` as well.
+
+## Using Coral Studio
+
+See https://github.com/Coral-Protocol/coral-studio/</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">docker-guide.md</div><pre class="text-xs whitespace-pre-wrap opacity-80">
+## Running Coral Protocol Agents with Docker
+It makes the most sense to run only the agents in docker, since the server itself and coral studio do not have native dependencies that require docker.
+
+If you&#x27;re really struggling to run the coral server locally, you can run it in docker as well, but it&#x27;s not recommended:
+
+
+### Pull the Agent Docker Images
+
+```bash
+docker pull coralprotocol/coral-repounderstanding
+docker pull coralprotocol/coral-opendeepresearch
+docker pull coralprotocol/coral-interface-agent
+```
+
+
+### Troubleshooting
+
+## Server logs in docker
+If it&#x27;s running in docker, you can check the logs by running:
+```bash
+docker logs coral-server
+```
+</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">guide-list.md</div><pre class="text-xs whitespace-pre-wrap opacity-80"># Guide Index
+Here are the guides available for Coral.
+
+All guides are guaranteed to be up to date as of 03 July 2025.
+
+## What is Coral?
+Coral is a protocol and solution for production-ready, privacy-preserving and decentralised agentic applications. It allows SaaS applications to quickly and flexibly spin up performant graphs of AI agents, comprising of both open source and proprietary agents developed by the community, companies and individuals.
+
+Coral supports any backend stack, and any agent framework that supports [Model Context Protocol](https://modelcontextprotocol.io/) (MCP).
+
+Coral has 2 target audiences:
+* Application developers who want to build agentic applications. We aim to be the most practical way of building agentic applications (web based or otherwise) and adding agency to existing applications.
+* Agent developers who want to build agents, which may be general or hyper specialised, and make those agents available to the Coral ecosystem. In the future, these agent developers will also be able to easily monetise their agents through the Coral ecosystem.
+
+Often times, an application with agentic features will involve a combination of application-specific agents and reusable agents that are hyper optimised for one or more types of tasks. In this list we will aim to make you proficient with both and be in a position to build your own agentic applications with Coral, leveraging existing open source agents, as well as contribute to the Coral ecosystem.
+
+Coral does not provide any framework for coding the agents themselves, we focus on letting agents dynamically interact with each other.
+
+Coral is well-tested with the following agent frameworks:
+* [LangChain](https://langchain.com/)
+* [CAMEL](https://github.com/camel-ai/camel/)
+* [CrewAI](https://crewai.com/)
+
+## Courses
+
+### Quick Start Course (15 minutes)
+[Getting the coral server running locally](./running-coral-server.md)
+
+[Connecting to the Coral server with Coral Studio](connecting-with-coral-studio.md)
+
+[Sessions API reference](./sessions.md)
+
+[Orchestration reference](./orchestration-registry.md)
+
+#### Building your first Coral application
+[Building your first Coral application](./README.md)
+
+[//]: # (### Become a Coral expert in 1 hour:)
+[//]: # (1. )
+</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">orchestration-registry.md</div><pre class="text-xs whitespace-pre-wrap opacity-80">## Example registry
+```yaml
+registry:
+  test:  
+    options:
+      - name: &quot;NAME&quot;
+        type: &quot;string&quot;
+        description: &quot;Test agent name&quot;
+      - name: &quot;API_KEY&quot;
+        type: &quot;string&quot;
+        description: &quot;Some API key the agent needs&quot;
+      - name: &quot;API_TIMEOUT&quot;
+        type: &quot;number&quot;
+        default: 10000
+description: &quot;Connection timeout to the API&quot;
+    runtime:  
+      type: &quot;executable&quot;  
+      command: [&quot;python&quot;, &quot;-u&quot;, &quot;my-agent.py&quot;]  
+      environment:
+        - option: &quot;NAME&quot; # pass the &#x27;NAME&#x27; option in as an env var
+        - name: &quot;SPECIFIC_API_KEY&quot; # pass the &#x27;API_KEY&#x27; as an env var called &#x27;SPECIFIC_API_KEY&#x27;
+          from: &quot;API_KEY&quot;
+        - option: &quot;API_TIMEOUT&quot;
+        - name: &quot;DEBUG_MODE&quot; # pass in an env var called &quot;DEBUG_MODE&quot;,
+  value: &quot;ENABLE&quot;    # with the value &quot;ENABLE&quot;
+```
+
+## Specification
+- `registry` is a map of an agent type (unique name for this kind of agent), to an agent definition
+
+An agent definition is comprised of:
+- `options`, a list of configuration options we want to expose to users of this kind of agent
+- each option has the following fields:
+- `name` - the name of the option
+- `type` - `&quot;string&quot;` or `&quot;number&quot;` (more to be added)
+- `description` - human readable description for this option
+- `default` - an optional default value for this option
+- if `default` is not set, the option is required to be set when orchestrated
+- `runtime` lets you define how the agent is actually orchestrated when requested
+- `type` determines what kind of runtime (docker, k8s, etc)
+- currently only `&quot;executable&quot;` is supported, which runs a command as a sub-process, and has the following associated fields:
+- `command` - list of arguments composing the final command
+- it&#x27;s best practice to put each part of a command as individual items in the list, since different shells can handle argument separation differently
+- `environment` - list of environment variables to set when running the command
+- each environment variable can take *any* of the following forms:
+1. `name`/`value` - a static environment variable where `name`=`value`
+2. `name`/`from` - an environment variable where the value is derived from an option, where `from` is the option we pull the value from
+3. `option` - shorthand for `name`/`from`, for when they both have the same value
+
+## Coral connection url
+- When using orchestration, an extra environment variable (`CORAL_CONNECTION_URL`) is automatically injected, to provide the agent with the correct SSE url for connecting to Coral. This is the same with executable runtime and the docker runtime.
+</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">package.json</div><pre class="text-xs whitespace-pre-wrap opacity-80">{
+  &quot;name&quot;: &quot;build-agentic-software-w-coral-os-agents&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;C25 Module - build-agentic-software-w-coral-os-agents&quot;,
+  &quot;main&quot;: &quot;index.js&quot;,
+  &quot;scripts&quot;: {
+    &quot;start&quot;: &quot;bash run.sh&quot;,
+    &quot;test&quot;: &quot;bash tests/test.sh 2&gt;/dev/null || echo &#x27;ok&#x27;&quot;
+  },
+  &quot;author&quot;: &quot;Cygel White / FacePrintPay&quot;,
+  &quot;license&quot;: &quot;MIT&quot;
+}
+</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">run.sh</div><pre class="text-xs whitespace-pre-wrap opacity-80">#!/data/data/com.termux/files/usr/bin/bash
+# build-agentic-software-w-coral-os-agents - C25 Module
+# Auto-scaffolded by Earth Agent
+echo &quot;🌟 build-agentic-software-w-coral-os-agents starting...&quot;
+curl -s http://localhost:3000/api/proxy &gt; /dev/null &amp;&amp; echo &quot;✅ PATHOS connected&quot;
+echo &quot;[build-agentic-software-w-coral-os-agents] $(date)&quot; &gt;&gt; &quot;/data/data/com.termux/files/home/sovereign_gtp/logs/build-agentic-software-w-coral-os-agents.log&quot;
+</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">running-coral-server.md</div><pre class="text-xs whitespace-pre-wrap opacity-80"># Running Coral Server
+In this guide we will get the coral server running locally.
+
+## What is the Coral Server?
+The Coral Server is a backend service that serves 2 purposes:
+1. Allow agents to communicate with eachother via the Model Context Protocol (MCP)
+2. Allows applications to create and manage agent graphs via the sessions API.
+
+The server is written in Kotlin, but its APIs are language-agnostic, meaning you can use it with any programming language that supports HTTP requests and frameworks that support the Model Context Protocol (MCP).
+
+## Getting the Coral Server running locally from source
+This is the main recommended way of running the Coral server.
+### Prerequisites
+1. Git
+
+### Steps
+Clone the Coral repository:
+```bash
+git clone https://github.com/Coral-Protocol/coral-server.git
+```
+
+2) Change into the coral-server directory:
+```bash
+cd coral-server
+```
+
+3.Run from source
+While the current directory is coral-server, run the following command to start the server:
+```bash
+./gradlew run
+```
+Note: Gradle is a build tool, that is here being used to run the Coral server. Gradle&#x27;s built-in % progress bar won&#x27;t go past 83%. This is normal.
+
+When the serve is ready, you will see a message like this:
+```
+[DefaultDispatcher-worker-6] INFO io.ktor.server.Application - Responding at http://0.0.0.0:5555
+```
+
+If a JDK is not installed, ./gradlew should automatically download the JDK for you. If it does not, you can install a JDK manually. 
+The Coral server requires at least JDK 17.
+
+## Done
+You now have the Coral server running locally. You can move on to the next guide.
+
+
+## Troubleshooting
+### Errors to ignore
+There will be some errors and warnings that you can safely ignore, which will be listed here:
+* 
+### Address already in use
+If you see an error like this:
+```
+java.net.BindException: Address already in use
+```
+This likely means that the server is already running in another terminal, or it was detached from a terminal and is still running in the background.
+
+To resolve this, you can either:
+1. Stop the currently running server by finding its process and killing it. You can do this with the following command:
+   ```bash
+   lsof -i :5555
+   ```
+   This will show you the process ID (PID) of the running server. You can then kill it with:
+   ```bash
+   kill -9 &lt;PID&gt;
+   ```
+
+
+</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">sessions.md</div><pre class="text-xs whitespace-pre-wrap opacity-80"># Creating Sessions
+
+To create a session, send a `POST` request to `/sessions` with the following JSON body:
+```json
+{
+  &quot;applicationId&quot;: &quot;app&quot;,
+  &quot;privacyKey&quot;: &quot;priv&quot;,
+  &quot;agentGraph&quot;: {
+    &quot;agents&quot;: {
+      &quot;my-agent-name&quot;: {
+        &quot;type&quot;: &quot;local&quot;, // can be &quot;remote&quot; or &quot;local&quot;
+        &quot;blocking&quot;: false, // if omitted, defaults to `true`
+        &quot;agentType&quot;: &quot;[TYPE OF AGENT IN REGISTRY]&quot;,
+        &quot;options&quot;: {
+// agent-specific configuration options
+        }
+      },
+  // etc.
+    },
+    &quot;links&quot;: [
+      // list of groups of agents that can all communicate
+    ]
+  }
+}
+```
+
+- `applicationId`/`privacyKey` the application ID &amp; privacy key we want this session to be created under
+- Normally, these need to exist in the `application.yaml` config, but in dev mode (running with `--dev`), it does *not* matter.
+- `agentGraph` defines the agents you want in this session, and how those agents are connected
+- `agents` is a map of *unique* agent names (can be called whatever), to references to local/remote agents, with relevant configuration
+- `type` is `&quot;local&quot;` for agents in the registry of our own coral server, and `&quot;remote&quot;` for agents in the registry of an external coral server
+- **NOTE**: remote agents aren&#x27;t supported yet
+- `agentType` is the type of agent we want to use, as named in the [[Agent Registry]]
+- `options` lets you set any options the agent needs/wants (see [[Agent Registry]] for how agents expose options for configuration)
+- `blocking` determines whether other agents should wait for this agent to be ready before they can start
+- this field is optional, and defaults to `true`
+- `links` is a list of lists, where each list in the list is a &#x27;group&#x27; of agents that can talk to each other (strongly connected component for my graph theory nerds)
+- see [[#Link examples]] for concrete examples various `links` values, and the corresponding graphs
+
+## Link examples
+### Simple
+```js
+agents: [
+  [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]
+  [&quot;c&quot;,&quot;d&quot;]
+]
+```
+
+```mermaid
+graph LR
+A &lt;--&gt; B &amp; C
+B &lt;--&gt; C
+C &lt;--&gt; D
+
+```
+## Separate sub-graphs
+```js
+agents: [
+  [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]
+  [&quot;d&quot;,&quot;e&quot;]
+]
+```
+&gt; NOTE: in this example, we can actually start agents `D` &amp; `E` once they are ready, without needing to wait for `A`,`B`, or `C`
+```mermaid
+graph LR
+A &lt;--&gt; B &amp; C
+B &lt;--&gt; C
+D &lt;--&gt; E
+```
+
+### Large Graph
+```js
+agents: [
+  [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;,&quot;d&quot;]
+  [&quot;e&quot;,&quot;f&quot;,&quot;d&quot;]
+]
+```
+
+![image](https://github.com/user-attachments/assets/053506a1-ff4c-47dc-87d7-0942ce8ece4e)
+</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">.aios/blueprint.md</div><pre class="text-xs whitespace-pre-wrap opacity-80"># AI OS Blueprint for build-agentic-software-w-coral-os-agents
+
+Project:
+- build-agentic-software-w-coral-os-agents
+- AI OS runtime
+
+Primary agents:
+1. Security controls
+2. Memory orchestration
+3. Tool routing
+4. Governed execution
+
+Operational loop:
+Plan -&gt; Reason -&gt; Tool -&gt; Validate -&gt; Repeat
+
+Governance:
+- sandbox risky shell actions
+- require human approval for high-risk operations
+- keep memory, logs, and state audited
+- validate every tool invocation
+</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">.aios/manifest.json</div><pre class="text-xs whitespace-pre-wrap opacity-80">{
+  &quot;project&quot;: &quot;build-agentic-software-w-coral-os-agents&quot;,
+  &quot;tagline&quot;: &quot;AI OS runtime&quot;,
+  &quot;ai_os&quot;: true,
+  &quot;layers&quot;: {
+    &quot;ui&quot;: [&quot;TypeScript&quot;, &quot;HTML&quot;, &quot;CSS&quot;],
+    &quot;orchestration&quot;: [&quot;Python&quot;, &quot;Agent loops&quot;, &quot;Memory&quot;, &quot;Model routing&quot;],
+    &quot;system_engine&quot;: [&quot;C++&quot;, &quot;Rust&quot;, &quot;Vector DB&quot;, &quot;LLM runtime&quot;],
+    &quot;kernel_core&quot;: [&quot;C&quot;, &quot;Assembly&quot;, &quot;HAL&quot;, &quot;MMU&quot;]
+  },
+  &quot;agents&quot;: [
+    &quot;Security controls&quot;,
+    &quot;Memory orchestration&quot;,
+    &quot;Tool routing&quot;,
+    &quot;Governed execution&quot;
+  ]
+}
+</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">prompts/aios_core.md</div><pre class="text-xs whitespace-pre-wrap opacity-80"># AI OS Prompt Layer for build-agentic-software-w-coral-os-agents
+
+Operational directive:
+- Reason before action
+- Validate tool output
+- Maintain human approval for risky operations
+- Prefer modular solutions
+- Preserve memory and context integrity
+- Keep all state changes auditable
+</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">scripts/aios_bootstrap.sh</div><pre class="text-xs whitespace-pre-wrap opacity-80">#!/usr/bin/env bash
+set -euo pipefail
+
+echo &quot;AI OS bootstrap initiated for build-agentic-software-w-coral-os-agents&quot;
+echo &quot;Plan -&gt; Reason -&gt; Tool -&gt; Validate -&gt; Repeat&quot;
+</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">tests/test.sh</div><pre class="text-xs whitespace-pre-wrap opacity-80">#!/data/data/com.termux/files/usr/bin/bash
+echo &#x27;[TEST] build-agentic-software-w-coral-os-agents ok&#x27;
+</pre></div></main>
+<div id="m" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+<div class="w-full max-w-xl rounded-xl border border-white/20 bg-slate-950 p-4 flex flex-col gap-3 max-h-[80vh]">
+<div class="flex justify-between items-center border-b border-white/10 pb-2">
+<span class="font-bold text-sm">build-agentic-software-w-coral-os-agents // AI Prompt</span>
+<button onclick="m.style.display='none'" class="text-xs px-2 py-1 border border-white/20 rounded">X</button>
+</div>
+<div id="log" class="overflow-y-auto text-xs space-y-2 min-h-[150px] opacity-90"><div>Prompt ready. Search codebase or ask about functions:</div></div>
+<div class="flex gap-2">
+<input id="q" autofocus onkeydown="if(event.key==='Enter')ask()" placeholder="Ask build-agentic-software-w-coral-os-agents..." class="flex-1 bg-black border border-white/20 rounded px-3 py-2 text-sm">
+<button onclick="ask()" class="bg-white text-black font-bold px-4 py-2 rounded text-sm">Send</button>
+</div></div></div>
+<script id="db" type="application/json">[{"path": "adding-custom-agents.md", "content": "\n# Adding and using Custom Agents to your Multi-agent application\n\n## Adding your own agent is very simple\nSince in the main tutorial we're running the agents from source code anyway, you could simply go and edit one of them.\n\nFor clarity though here are all of the steps that are needed for adding a custom agent.\n\n### Summary\n1. Create your agent code, putting it in a file with a known location relative to the Coral server's working directory.\n\n\n## Adding an agent that runs from source in your application.yml agent registry\nTo add your own agent, edit the application.yml file in src/main/resources and add your agent to the agents section. For example, if you have an agent called \"my-custom-agent\", you would add it like this:\n\n```yaml\n  coral-research:\n    options:\n      - name: \"OPENAI_API_KEY\"\n        type: \"string\"\n        description: \"OpenAI API Key for OpenDeepResearch agent\"\n      - name: \"LINKUP_API_KEY\"\n        type: \"string\"\n        description: \"LinkUp API Key for OpenDeepResearch agent\"\n    runtime:\n      type: \"executable\"\n      command:\n              [\n                \"bash\",\n                \"-c\",\n                \"python ../custom-agent.py\",\n              ]\n      environment:\n        - name: \"OPENAI_API_KEY\"\n          from: \"OPENAI_API_KEY\"\n        - name: \"LINKUP_API_KEY\"\n          from: \"LINKUP_API_KEY\"\n```"}, {"path": "connecting-with-coral-studio.md", "content": "# Coral Studio\nCoral Studio is a web-based tool for interacting with the Coral server, and observing the connected agents and their interactions.\n\nIt also allows you to create a session with agents through the interface, which constructs a POST to the sessions api, which you can copy from your network tab in your browser's developer tools to use in your own application.\n\n\n## Running Coral Studio\n\nRun the following command to start Coral Studio:\n```\nnpx @coral-protocol/coral-studio\n```\n\nThis will start a local server that serves the Coral Studio interface.\n\n## Connecting to the Coral Server\nWhen you open Coral Studio in your browser, it will prompt you to enter the URL of the Coral server you want to connect to. Enter the URL of your Coral server (e.g., `http://0.0.0.0:5555` if you're running it locally).\n\n[Note!] Some ad-blockers require that you connect to the server via a host address matching the URL in the address bar, so if you run the Coral server on 0.0.0.0, you need to connect to it via `0.0.0.0:5555`, not `localhost:5555`, unless you're connected to coral studio via `localhost:5555` as well.\n\n## Using Coral Studio\n\nSee https://github.com/Coral-Protocol/coral-studio/"}, {"path": "docker-guide.md", "content": "\n## Running Coral Protocol Agents with Docker\nIt makes the most sense to run only the agents in docker, since the server itself and coral studio do not have native dependencies that require docker.\n\nIf you're really struggling to run the coral server locally, you can run it in docker as well, but it's not recommended:\n\n\n### Pull the Agent Docker Images\n\n```bash\ndocker pull coralprotocol/coral-repounderstanding\ndocker pull coralprotocol/coral-opendeepresearch\ndocker pull coralprotocol/coral-interface-agent\n```\n\n\n### Troubleshooting\n\n## Server logs in docker\nIf it's running in docker, you can check the logs by running:\n```bash\ndocker logs coral-server\n```\n"}, {"path": "guide-list.md", "content": "# Guide Index\nHere are the guides available for Coral.\n\nAll guides are guaranteed to be up to date as of 03 July 2025.\n\n## What is Coral?\nCoral is a protocol and solution for production-ready, privacy-preserving and decentralised agentic applications. It allows SaaS applications to quickly and flexibly spin up performant graphs of AI agents, comprising of both open source and proprietary agents developed by the community, companies and individuals.\n\nCoral supports any backend stack, and any agent framework that supports [Model Context Protocol](https://modelcontextprotocol.io/) (MCP).\n\nCoral has 2 target audiences:\n* Application developers who want to build agentic applications. We aim to be the most practical way of building agentic applications (web based or otherwise) and adding agency to existing applications.\n* Agent developers who want to build agents, which may be general or hyper specialised, and make those agents available to the Coral ecosystem. In the future, these agent developers will also be able to easily monetise their agents through the Coral ecosystem.\n\nOften times, an application with agentic features will involve a combination of application-specific agents and reusable agents that are hyper optimised for one or more types of tasks. In this list we will aim to make you proficient with both and be in a position to build your own agentic applications with Coral, leveraging existing open source agents, as well as contribute to the Coral ecosystem.\n\nCoral does not provide any framework for coding the agents themselves, we focus on letting agents dynamically interact with each other.\n\nCoral is well-tested with the following agent frameworks:\n* [LangChain](https://langchain.com/)\n* [CAMEL](https://github.com/camel-ai/camel/)\n* [CrewAI](https://crewai.com/)\n\n## Courses\n\n### Quick Start Course (15 minutes)\n[Getting the coral server running locally](./running-coral-server.md)\n\n[Connecting to the Coral server with Coral Studio](connecting-with-coral-studio.md)\n\n[Sessions API reference](./sessions.md)\n\n[Orchestration reference](./orchestration-registry.md)\n\n#### Building your first Coral application\n[Building your first Coral application](./README.md)\n\n[//]: # (### Become a Coral expert in 1 hour:)\n[//]: # (1. )\n"}, {"path": "orchestration-registry.md", "content": "## Example registry\n```yaml\nregistry:\n  test:  \n    options:\n      - name: \"NAME\"\n        type: \"string\"\n        description: \"Test agent name\"\n      - name: \"API_KEY\"\n        type: \"string\"\n        description: \"Some API key the agent needs\"\n      - name: \"API_TIMEOUT\"\n        type: \"number\"\n        default: 10000\ndescription: \"Connection timeout to the API\"\n    runtime:  \n      type: \"executable\"  \n      command: [\"python\", \"-u\", \"my-agent.py\"]  \n      environment:\n        - option: \"NAME\" # pass the 'NAME' option in as an env var\n        - name: \"SPECIFIC_API_KEY\" # pass the 'API_KEY' as an env var called 'SPECIFIC_API_KEY'\n          from: \"API_KEY\"\n        - option: \"API_TIMEOUT\"\n        - name: \"DEBUG_MODE\" # pass in an env var called \"DEBUG_MODE\",\n  value: \"ENABLE\"    # with the value \"ENABLE\"\n```\n\n## Specification\n- `registry` is a map of an agent type (unique name for this kind of agent), to an agent definition\n\nAn agent definition is comprised of:\n- `options`, a list of configuration options we want to expose to users of this kind of agent\n- each option has the following fields:\n- `name` - the name of the option\n- `type` - `\"string\"` or `\"number\"` (more to be added)\n- `description` - human readable description for this option\n- `default` - an optional default value for this option\n- if `default` is not set, the option is required to be set when orchestrated\n- `runtime` lets you define how the agent is actually orchestrated when requested\n- `type` determines what kind of runtime (docker, k8s, etc)\n- currently only `\"executable\"` is supported, which runs a command as a sub-process, and has the following associated fields:\n- `command` - list of arguments composing the final command\n- it's best practice to put each part of a command as individual items in the list, since different shells can handle argument separation differently\n- `environment` - list of environment variables to set when running the command\n- each environment variable can take *any* of the following forms:\n1. `name`/`value` - a static environment variable where `name`=`value`\n2. `name`/`from` - an environment variable where the value is derived from an option, where `from` is the option we pull the value from\n3. `option` - shorthand for `name`/`from`, for when they both have the same value\n\n## Coral connection url\n- When using orchestration, an extra environment variable (`CORAL_CONNECTION_URL`) is automatically injected, to provide the agent with the correct SSE url for connecting to Coral. This is the same with executable runtime and the docker runtime.\n"}, {"path": "package.json", "content": "{\n  \"name\": \"build-agentic-software-w-coral-os-agents\",\n  \"version\": \"1.0.0\",\n  \"description\": \"C25 Module - build-agentic-software-w-coral-os-agents\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"start\": \"bash run.sh\",\n    \"test\": \"bash tests/test.sh 2>/dev/null || echo 'ok'\"\n  },\n  \"author\": \"Cygel White / FacePrintPay\",\n  \"license\": \"MIT\"\n}\n"}, {"path": "run.sh", "content": "#!/data/data/com.termux/files/usr/bin/bash\n# build-agentic-software-w-coral-os-agents - C25 Module\n# Auto-scaffolded by Earth Agent\necho \"\ud83c\udf1f build-agentic-software-w-coral-os-agents starting...\"\ncurl -s http://localhost:3000/api/proxy > /dev/null && echo \"\u2705 PATHOS connected\"\necho \"[build-agentic-software-w-coral-os-agents] $(date)\" >> \"/data/data/com.termux/files/home/sovereign_gtp/logs/build-agentic-software-w-coral-os-agents.log\"\n"}, {"path": "running-coral-server.md", "content": "# Running Coral Server\nIn this guide we will get the coral server running locally.\n\n## What is the Coral Server?\nThe Coral Server is a backend service that serves 2 purposes:\n1. Allow agents to communicate with eachother via the Model Context Protocol (MCP)\n2. Allows applications to create and manage agent graphs via the sessions API.\n\nThe server is written in Kotlin, but its APIs are language-agnostic, meaning you can use it with any programming language that supports HTTP requests and frameworks that support the Model Context Protocol (MCP).\n\n## Getting the Coral Server running locally from source\nThis is the main recommended way of running the Coral server.\n### Prerequisites\n1. Git\n\n### Steps\nClone the Coral repository:\n```bash\ngit clone https://github.com/Coral-Protocol/coral-server.git\n```\n\n2) Change into the coral-server directory:\n```bash\ncd coral-server\n```\n\n3.Run from source\nWhile the current directory is coral-server, run the following command to start the server:\n```bash\n./gradlew run\n```\nNote: Gradle is a build tool, that is here being used to run the Coral server. Gradle's built-in % progress bar won't go past 83%. This is normal.\n\nWhen the serve is ready, you will see a message like this:\n```\n[DefaultDispatcher-worker-6] INFO io.ktor.server.Application - Responding at http://0.0.0.0:5555\n```\n\nIf a JDK is not installed, ./gradlew should automatically download the JDK for you. If it does not, you can install a JDK manually. \nThe Coral server requires at least JDK 17.\n\n## Done\nYou now have the Coral server running locally. You can move on to the next guide.\n\n\n## Troubleshooting\n### Errors to ignore\nThere will be some errors and warnings that you can safely ignore, which will be listed here:\n* \n### Address already in use\nIf you see an error like this:\n```\njava.net.BindException: Address already in use\n```\nThis likely means that the server is already running in another terminal, or it was detached from a terminal and is still running in the background.\n\nTo resolve this, you can either:\n1. Stop the currently running server by finding its process and killing it. You can do this with the following command:\n   ```bash\n   lsof -i :5555\n   ```\n   This will show you the process ID (PID) of the running server. You can then kill it with:\n   ```bash\n   kill -9 <PID>\n   ```\n\n\n"}, {"path": "sessions.md", "content": "# Creating Sessions\n\nTo create a session, send a `POST` request to `/sessions` with the following JSON body:\n```json\n{\n  \"applicationId\": \"app\",\n  \"privacyKey\": \"priv\",\n  \"agentGraph\": {\n    \"agents\": {\n      \"my-agent-name\": {\n        \"type\": \"local\", // can be \"remote\" or \"local\"\n        \"blocking\": false, // if omitted, defaults to `true`\n        \"agentType\": \"[TYPE OF AGENT IN REGISTRY]\",\n        \"options\": {\n// agent-specific configuration options\n        }\n      },\n  // etc.\n    },\n    \"links\": [\n      // list of groups of agents that can all communicate\n    ]\n  }\n}\n```\n\n- `applicationId`/`privacyKey` the application ID & privacy key we want this session to be created under\n- Normally, these need to exist in the `application.yaml` config, but in dev mode (running with `--dev`), it does *not* matter.\n- `agentGraph` defines the agents you want in this session, and how those agents are connected\n- `agents` is a map of *unique* agent names (can be called whatever), to references to local/remote agents, with relevant configuration\n- `type` is `\"local\"` for agents in the registry of our own coral server, and `\"remote\"` for agents in the registry of an external coral server\n- **NOTE**: remote agents aren't supported yet\n- `agentType` is the type of agent we want to use, as named in the [[Agent Registry]]\n- `options` lets you set any options the agent needs/wants (see [[Agent Registry]] for how agents expose options for configuration)\n- `blocking` determines whether other agents should wait for this agent to be ready before they can start\n- this field is optional, and defaults to `true`\n- `links` is a list of lists, where each list in the list is a 'group' of agents that can talk to each other (strongly connected component for my graph theory nerds)\n- see [[#Link examples]] for concrete examples various `links` values, and the corresponding graphs\n\n## Link examples\n### Simple\n```js\nagents: [\n  [\"a\",\"b\",\"c\"]\n  [\"c\",\"d\"]\n]\n```\n\n```mermaid\ngraph LR\nA <--> B & C\nB <--> C\nC <--> D\n\n```\n## Separate sub-graphs\n```js\nagents: [\n  [\"a\",\"b\",\"c\"]\n  [\"d\",\"e\"]\n]\n```\n> NOTE: in this example, we can actually start agents `D` & `E` once they are ready, without needing to wait for `A`,`B`, or `C`\n```mermaid\ngraph LR\nA <--> B & C\nB <--> C\nD <--> E\n```\n\n### Large Graph\n```js\nagents: [\n  [\"a\",\"b\",\"c\",\"d\"]\n  [\"e\",\"f\",\"d\"]\n]\n```\n\n![image](https://github.com/user-attachments/assets/053506a1-ff4c-47dc-87d7-0942ce8ece4e)\n"}, {"path": ".aios/blueprint.md", "content": "# AI OS Blueprint for build-agentic-software-w-coral-os-agents\n\nProject:\n- build-agentic-software-w-coral-os-agents\n- AI OS runtime\n\nPrimary agents:\n1. Security controls\n2. Memory orchestration\n3. Tool routing\n4. Governed execution\n\nOperational loop:\nPlan -> Reason -> Tool -> Validate -> Repeat\n\nGovernance:\n- sandbox risky shell actions\n- require human approval for high-risk operations\n- keep memory, logs, and state audited\n- validate every tool invocation\n"}, {"path": ".aios/manifest.json", "content": "{\n  \"project\": \"build-agentic-software-w-coral-os-agents\",\n  \"tagline\": \"AI OS runtime\",\n  \"ai_os\": true,\n  \"layers\": {\n    \"ui\": [\"TypeScript\", \"HTML\", \"CSS\"],\n    \"orchestration\": [\"Python\", \"Agent loops\", \"Memory\", \"Model routing\"],\n    \"system_engine\": [\"C++\", \"Rust\", \"Vector DB\", \"LLM runtime\"],\n    \"kernel_core\": [\"C\", \"Assembly\", \"HAL\", \"MMU\"]\n  },\n  \"agents\": [\n    \"Security controls\",\n    \"Memory orchestration\",\n    \"Tool routing\",\n    \"Governed execution\"\n  ]\n}\n"}, {"path": "prompts/aios_core.md", "content": "# AI OS Prompt Layer for build-agentic-software-w-coral-os-agents\n\nOperational directive:\n- Reason before action\n- Validate tool output\n- Maintain human approval for risky operations\n- Prefer modular solutions\n- Preserve memory and context integrity\n- Keep all state changes auditable\n"}, {"path": "scripts/aios_bootstrap.sh", "content": "#!/usr/bin/env bash\nset -euo pipefail\n\necho \"AI OS bootstrap initiated for build-agentic-software-w-coral-os-agents\"\necho \"Plan -> Reason -> Tool -> Validate -> Repeat\"\n"}, {"path": "tests/test.sh", "content": "#!/data/data/com.termux/files/usr/bin/bash\necho '[TEST] build-agentic-software-w-coral-os-agents ok'\n"}]</script>
+<script>
+const DB=JSON.parse(db.textContent);q.focus();
+function ask(){const v=q.value.trim();if(!v)return;q.value='';log.innerHTML+=`<div class="p-2 bg-white/10 rounded"><b>You:</b> ${v}</div>`;const h=DB.filter(f=>f.path.toLowerCase().includes(v.toLowerCase())||f.content.toLowerCase().includes(v.toLowerCase()));log.innerHTML+=`<div class="p-2 bg-white/5 rounded whitespace-pre-wrap">${h.length?h.slice(0,2).map(x=>x.path+':\n'+x.content.slice(0,400)).join('\n\n'):'Files: '+DB.map(x=>x.path).join(', ')}</div>`;log.scrollTop=log.scrollHeight;}
+</script></body></html>
