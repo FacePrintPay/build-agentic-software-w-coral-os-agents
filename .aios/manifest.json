@@ -1,17 +1,20 @@
 {
-  "project": "build-agentic-software-w-coral-os-agents",
-  "tagline": "AI OS runtime",
-  "ai_os": true,
-  "layers": {
-    "ui": ["TypeScript", "HTML", "CSS"],
-    "orchestration": ["Python", "Agent loops", "Memory", "Model routing"],
-    "system_engine": ["C++", "Rust", "Vector DB", "LLM runtime"],
-    "kernel_core": ["C", "Assembly", "HAL", "MMU"]
+  "service": "build-agentic-software-w-coral-os-agents",
+  "repo": "FacePrintPay/build-agentic-software-w-coral-os-agents",
+  "license": "Apache-2.0",
+  "visibility": "public",
+  "fork_dependent": true,
+  "upstream_repo": "Nurazlea-FeliciaWong/build-agentic-software-w-coral-os-agents",
+  "original_developer": "Nurazlea-FeliciaWong",
+  "vertical_layer": "LAYER_1_AGENT_SWARM",
+  "schema_role": "Autonomous planetary agent & multi-agent orchestration node.",
+  "chained_entrypoint": "entrypoint_chain.sh",
+  "obsidian_webview": "https://github.io?node=build-agentic-software-w-coral-os-agents&repo=FacePrintPay/build-agentic-software-w-coral-os-agents",
+  "system_graph_webview": "https://github.io?node=build-agentic-software-w-coral-os-agents&repo=FacePrintPay/build-agentic-software-w-coral-os-agents",
+  "stack": {
+    "HTML": 3,
+    "SQL": 1,
+    "Shell": 3
   },
-  "agents": [
-    "Security controls",
-    "Memory orchestration",
-    "Tool routing",
-    "Governed execution"
-  ]
+  "updated_at": "2026-12-16T12:58:17Z"
 }

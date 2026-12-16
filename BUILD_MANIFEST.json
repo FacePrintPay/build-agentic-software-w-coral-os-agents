@@ -1,0 +1,11 @@
+{
+  "node": "build-agentic-software-w-coral-os-agents",
+  "repo": "FacePrintPay/build-agentic-software-w-coral-os-agents",
+  "docker": "Dockerfile",
+  "vercel": "vercel.json",
+  "notebook": "notebooks/build-agentic-software-w-coral-os-agents_aios.ipynb",
+  "canvas": "canvas.html",
+  "sponsorship": "sponsorship.html",
+  "files": 38,
+  "ts": "2026-12-16T12:58:17Z"
+}
